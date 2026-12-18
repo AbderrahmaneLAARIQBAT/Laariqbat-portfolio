@@ -33,6 +33,29 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: Cache exported MiniLM model
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: dist/model
+          key: minilm-final-v1-mixed-v1
+      - name: Set up Python for model export
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Export real MiniLM model
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -L --fail -o /tmp/ckpt.zip https://github.com/LLM-Halucination-Detection/Hallucination-Detection-By-Contradiction-/releases/download/minilm-final-v1.0/minilm_final_checkpoint.zip
+          unzip -q /tmp/ckpt.zip -d /tmp/ckpt
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==5.27.1 onnx==1.24.0 numpy==2.5.5
+          python scripts/export_model.py /tmp/ckpt/final_model dist/model
+      - name: Self-host ONNX Runtime
+        run: |
+          mkdir -p dist/ort
+          cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded* dist/ort/
       - name: Decode portrait into dist
         run: base64 -d assets/profile.jpg.b64 > dist/profile.jpg
       - name: Install LaTeX
