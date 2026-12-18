@@ -7,6 +7,7 @@ import {
   FlaskConical, Gauge, Rocket, Layers, Wrench, Target, ShieldCheck, Briefcase,
 } from 'lucide-react'
 import Checker from './components/Checker.jsx'
+import RealModel from './components/RealModel.jsx'
 import { EMAIL, GITHUB, LINKEDIN, CV, PHOTO, projects, skills, education } from './data.js'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -547,6 +548,7 @@ function Flagship() {
               </div>
 
               <div className="mt-3"><Checker /></div>
+              <div className="mt-3"><RealModel /></div>
             </div>
           </div>
         </Reveal>
