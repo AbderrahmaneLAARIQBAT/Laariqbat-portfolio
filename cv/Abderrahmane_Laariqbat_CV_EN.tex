@@ -9,7 +9,7 @@
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[a4paper,top=1.35cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
 \usepackage[table]{xcolor}
-\usepackage{enumitem}
+% No enumitem: not in texlive-latex-recommended on the CI runner.
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Abderrahmane Laariqbat - CV},
@@ -44,10 +44,14 @@
 \newcommand{\cvproject}[1]{\vspace{6pt}\textbf{#1}\par}
 \newcommand{\cvtech}[1]{{\color{cvgrey}\fontsize{9.8}{11.8}\selectfont\textmd{\textit{#1}}}}
 
-\setlist[itemize]{
-  leftmargin=11pt, labelsep=5pt, itemsep=2pt, topsep=2.5pt,
-  parsep=0pt, partopsep=0pt, label=\textbullet
-}
+% Compact bullet list, hand-rolled so the CV compiles on a minimal
+% TeX Live (base + latex-recommended + fonts-recommended).
+\newenvironment{cvitems}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{11pt}\setlength{\labelsep}{5pt}%
+    \setlength{\itemsep}{2pt}\setlength{\topsep}{2.5pt}%
+    \setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}}%
+}{\end{list}}
 
 \begin{document}
 \fontsize{10.3}{12.6}\selectfont
@@ -87,32 +91,32 @@ Data Science \& AI Master's student at Ibn Zohr University, seeking a \textbf{6-
 
 \cvproject{Detection of Hallucinations by Contradiction --- MiniLM Fine-Tuning \textnormal{2026}}
 \cvtech{PyTorch, Transformers, MiniLM, Python}\par
-\begin{itemize}
+\begin{cvitems}
   \item Fine-tuned MiniLM, a model based on knowledge distillation, for binary contradiction detection, to check whether a generated statement contradicts its source --- a guardrail against LLM hallucinations.
   \item Compared fine-tuning strategies and learning rates, selecting the champion model by validation F1; evaluated on a held-out test set (F1 = 0.881, accuracy = 0.877, recall = 0.907) against a DeBERTa NLI baseline.
   \item Analysed errors and the quality-versus-size trade-off of a smaller distilled model versus a larger baseline; presented and defended the work.
-\end{itemize}
+\end{cvitems}
 
 \cvproject{Intern AI Platform --- LLM Candidate Matching \textnormal{2026}}
 \cvtech{FastAPI, PostgreSQL, React, LangChain, scikit-learn}\par
-\begin{itemize}
+\begin{cvitems}
   \item Built a full-stack platform automating internship intake and CV parsing, with a candidate-matching engine using LangChain, spaCy and scikit-learn.
   \item Designed a secure FastAPI + PostgreSQL backend (45+ endpoints, JWT, role-based access, audit log, WebSocket notifications) and a React/TypeScript analytics dashboard, deployed with Docker Compose.
-\end{itemize}
+\end{cvitems}
 
 \cvproject{AgriSmart --- Crop Yield Prediction Pipeline \textnormal{2025 $\cdot$} \cvtech{XGBoost, Scikit-learn, FastAPI, SQL}}
-\begin{itemize}
+\begin{cvitems}
   \item End-to-end ML pipeline (R\texttwosuperior{} = 0.92): feature engineering, cross-validation, model serialization, production-ready FastAPI REST endpoints with a relational SQL database.
-\end{itemize}
+\end{cvitems}
 
 \cvproject{Plant Disease Detection --- Deep Learning \& Computer Vision \textnormal{2025 $\cdot$} \cvtech{PyTorch, TensorFlow, OpenCV, Streamlit}}
-\begin{itemize}
+\begin{cvitems}
   \item CNN and ResNet on PlantDoc with augmentation; 90.7\% test accuracy; real-time inference web app in Streamlit.
-\end{itemize}
+\end{cvitems}
 
 \cvproject{Real-Time Bus Tracker --- Kafka, Spark \& Hive Pipeline \textnormal{2026 $\cdot$} \cvtech{Kafka, PySpark, HDFS, Hive, Python}}
-\begin{itemize}
+\begin{cvitems}
   \item Real-time GPS streaming: Kafka producer, Spark Structured Streaming, Parquet on HDFS with checkpointing, per-bus ETA with a Haversine UDF, Hive external table for SQL analytics.
-\end{itemize}
+\end{cvitems}
 
 \end{document}
