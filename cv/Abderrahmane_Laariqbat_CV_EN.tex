@@ -1,0 +1,118 @@
+% Abderrahmane Laariqbat -- Main CV (English)
+% Clean, single-column, ATS-friendly: real text, standard headings,
+% no tables, no icons, no images. Compile with pdflatex (Overleaf: pdfLaTeX).
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=1.35cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Abderrahmane Laariqbat - CV},
+  pdfauthor={Abderrahmane Laariqbat},
+  pdfsubject={Applied AI, Machine Learning Engineering, LLM and NLP}
+}
+
+\definecolor{cvblue}{HTML}{244A6B}
+\definecolor{cvrule}{HTML}{B9C8D6}
+\definecolor{cvtext}{HTML}{1A1A1A}
+\definecolor{cvgrey}{HTML}{444444}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\color{cvtext}
+
+% Section heading: blue, bold, with a thin rule underneath
+\newcommand{\cvsection}[1]{%
+  \vspace{10pt}%
+  {\color{cvblue}\fontsize{11.5}{13.5}\selectfont\textbf{#1}}\par
+  \vspace{1.5pt}%
+  {\color{cvrule}\hrule height 0.7pt}%
+  \vspace{4pt}%
+}
+
+% One line of body text (education / skills)
+\newcommand{\cvline}[1]{#1\par\vspace{3pt}}
+
+% Project title block
+\newcommand{\cvproject}[1]{\vspace{6pt}\textbf{#1}\par}
+\newcommand{\cvtech}[1]{{\color{cvgrey}\fontsize{9.8}{11.8}\selectfont\textmd{\textit{#1}}}}
+
+\setlist[itemize]{
+  leftmargin=11pt, labelsep=5pt, itemsep=2pt, topsep=2.5pt,
+  parsep=0pt, partopsep=0pt, label=\textbullet
+}
+
+\begin{document}
+\fontsize{10.3}{12.6}\selectfont
+
+% ---------------- Header ----------------
+{\fontsize{20}{22}\selectfont\textbf{LAARIQBAT Abderrahmane}}\par
+\vspace{1pt}
+{\color{cvblue}\fontsize{11.6}{14}\selectfont\textbf{Applied AI | Machine Learning Engineer | LLM \& NLP}}\par
+\vspace{2pt}
+{\fontsize{9.6}{12}\selectfont
+Agadir, Morocco | \href{mailto:abderrahmanelaariqbat@gmail.com}{abderrahmanelaariqbat@gmail.com} | +212 6 46 21 82 15\par
+\href{https://www.linkedin.com/in/abderrahmane-laariqbat-595b2a376}{\color{cvblue}\textbf{LinkedIn}} | \href{https://github.com/AbderrahmaneLAARIQBAT}{\color{cvblue}\textbf{GitHub}} | \href{https://abderrahmanelaariqbat.github.io/Laariqbat-portfolio}{\color{cvblue}\textbf{Portfolio}}\par}
+\vspace{4pt}
+{\color{cvblue}\hrule height 1.4pt}
+
+% ---------------- Summary ----------------
+\cvsection{SUMMARY}
+Data Science \& AI Master's student at Ibn Zohr University, seeking a \textbf{6-month PFE / Master's thesis internship} in Applied AI, Machine Learning Engineering, or Data Science, available from \textbf{5 February 2027} with a university internship agreement. Hands-on experience fine-tuning transformer models, building LLM-based applications with LangChain, evaluating model quality with test sets and metrics, and deploying ML systems with FastAPI and Docker.\par
+
+% ---------------- Education ----------------
+\cvsection{EDUCATION}
+\cvline{\textbf{Master, Excellence in Data Science \& Artificial Intelligence} --- 2025--Present, \textit{Faculty of Science Ibn Zohr, Agadir}}
+\cvline{\textbf{Bachelor (Licence), Excellence in Data Science \& Artificial Intelligence} --- 2024--2025, \textit{Faculty of Science Ibn Zohr, Agadir}}
+\cvline{\textbf{University Diploma of Technology (DUT), Computer Science} --- 2021--2023, \textit{École Supérieure de Technologie Laayoune}}
+
+% ---------------- Technical skills ----------------
+\cvsection{TECHNICAL SKILLS}
+\cvline{\textbf{NLP \& GenAI:} Transformers, LLMs, RAG, Agentic AI, LangChain, spaCy, NLTK, TF-IDF, fine-tuning \& transfer learning}
+\cvline{\textbf{ML \& Deep Learning:} PyTorch, TensorFlow, Scikit-learn, XGBoost, CNN, ANN, SVM, KNN, K-Means, Regression, Time Series, Cross-Validation, Feature Engineering, model evaluation}
+\cvline{\textbf{MLOps \& Deployment:} FastAPI, REST APIs, Docker, Streamlit, Git/GitHub, Model Serialization}
+\cvline{\textbf{Computer Vision:} OpenCV, YOLO, ResNet, U-Net, Faster R-CNN, Image Classification \& Segmentation, Medical Imaging}
+\cvline{\textbf{Data:} Pandas, NumPy, SQL, Statistics, Probability, Linear Algebra, Optimization, Kafka, PySpark, Airflow, Hadoop, PostgreSQL, MySQL}
+\cvline{\textbf{Languages \& Tools:} Python, Java, C/C++, MATLAB, Jupyter, Colab, VS Code | \textbf{Communication:} Arabic, English, French}
+
+% ---------------- Projects ----------------
+\cvsection{PROJECTS}
+
+\cvproject{Detection of Hallucinations by Contradiction --- MiniLM Fine-Tuning \textnormal{2026}}
+\cvtech{PyTorch, Transformers, MiniLM, Python}\par
+\begin{itemize}
+  \item Fine-tuned MiniLM, a model based on knowledge distillation, for binary contradiction detection, to check whether a generated statement contradicts its source --- a guardrail against LLM hallucinations.
+  \item Compared fine-tuning strategies and learning rates, selecting the champion model by validation F1; evaluated on a held-out test set (F1 = 0.881, accuracy = 0.877, recall = 0.907) against a DeBERTa NLI baseline.
+  \item Analysed errors and the quality-versus-size trade-off of a smaller distilled model versus a larger baseline; presented and defended the work.
+\end{itemize}
+
+\cvproject{Intern AI Platform --- LLM Candidate Matching \textnormal{2026}}
+\cvtech{FastAPI, PostgreSQL, React, LangChain, scikit-learn}\par
+\begin{itemize}
+  \item Built a full-stack platform automating internship intake and CV parsing, with a candidate-matching engine using LangChain, spaCy and scikit-learn.
+  \item Designed a secure FastAPI + PostgreSQL backend (45+ endpoints, JWT, role-based access, audit log, WebSocket notifications) and a React/TypeScript analytics dashboard, deployed with Docker Compose.
+\end{itemize}
+
+\cvproject{AgriSmart --- Crop Yield Prediction Pipeline \textnormal{2025 $\cdot$} \cvtech{XGBoost, Scikit-learn, FastAPI, SQL}}
+\begin{itemize}
+  \item End-to-end ML pipeline (R\texttwosuperior{} = 0.92): feature engineering, cross-validation, model serialization, production-ready FastAPI REST endpoints with a relational SQL database.
+\end{itemize}
+
+\cvproject{Plant Disease Detection --- Deep Learning \& Computer Vision \textnormal{2025 $\cdot$} \cvtech{PyTorch, TensorFlow, OpenCV, Streamlit}}
+\begin{itemize}
+  \item CNN and ResNet on PlantDoc with augmentation; 90.7\% test accuracy; real-time inference web app in Streamlit.
+\end{itemize}
+
+\cvproject{Real-Time Bus Tracker --- Kafka, Spark \& Hive Pipeline \textnormal{2026 $\cdot$} \cvtech{Kafka, PySpark, HDFS, Hive, Python}}
+\begin{itemize}
+  \item Real-time GPS streaming: Kafka producer, Spark Structured Streaming, Parquet on HDFS with checkpointing, per-bus ETA with a Haversine UDF, Hive external table for SQL analytics.
+\end{itemize}
+
+\end{document}
