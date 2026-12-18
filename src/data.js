@@ -1,5 +1,6 @@
 // Every fact on this site comes from Abderrahmane's CV and project records.
-// No testimonials, no invented metrics, no years-of-experience theatre.
+// Skills, roles and what the systems do — no scores, no testimonials,
+// no years-of-experience theatre.
 
 export const BASE = import.meta.env.BASE_URL
 export const EMAIL = 'abderrahmanelaariqbat@gmail.com'
@@ -13,7 +14,8 @@ export const projects = [
     n: '02', year: '2026', wide: true,
     title: 'Intern AI Platform',
     sub: 'LLM candidate matching, as a real product',
-    metric: '45+', metricLabel: 'API endpoints',
+    note: '45+ API endpoints behind it, with accounts, roles and an audit log.',
+    does: ['CV parsing', 'Candidate matching', 'Notifications', 'Dashboard'],
     body: 'A full-stack platform that automates internship intake: CVs are parsed, understood, and matched to offers by an engine built on LangChain, spaCy and scikit-learn. Around the model sits everything a product actually needs — JWT auth, role-based access, an audit log, WebSocket notifications and an analytics dashboard — deployed with Docker Compose.',
     tech: ['FastAPI', 'PostgreSQL', 'React / TypeScript', 'LangChain', 'spaCy', 'scikit-learn', 'Docker'],
     flow: ['CV', 'Parse', 'Match', 'Decide'],
@@ -24,7 +26,8 @@ export const projects = [
     n: '03', year: '2026',
     title: 'Real-Time Bus Tracker',
     sub: 'Streaming GPS, end to end',
-    metric: 'Live', metricLabel: 'per-bus ETA',
+    note: 'Events keep flowing safely thanks to checkpointing — nothing lost if a job restarts.',
+    does: ['GPS streaming', 'Live ETA', 'SQL analytics'],
     body: 'Kafka ingests GPS events, Spark Structured Streaming processes them with checkpointing into Parquet on HDFS, a Haversine UDF computes each bus’s ETA, and a Hive external table opens the stream to SQL analytics.',
     tech: ['Kafka', 'PySpark', 'HDFS', 'Hive', 'Python'],
     flow: ['GPS', 'Kafka', 'Spark', 'Hive'],
@@ -34,7 +37,8 @@ export const projects = [
     n: '04', year: '2025',
     title: 'Plant Disease Detection',
     sub: 'Computer vision a farmer can open',
-    metric: '90.7%', metricLabel: 'test accuracy',
+    note: 'Tested on leaf photos it had never seen: about 9 in 10 classified correctly (90.7%).',
+    does: ['Leaf photo in', 'Disease detection', 'Real-time app'],
     body: 'CNN and ResNet models trained on PlantDoc with augmentation, then put in front of a user: a Streamlit app doing real-time inference from a single leaf photo.',
     tech: ['PyTorch', 'TensorFlow', 'OpenCV', 'ResNet', 'Streamlit'],
     flow: ['Leaf', 'CNN', 'ResNet', 'App'],
@@ -44,7 +48,8 @@ export const projects = [
     n: '05', year: '2025',
     title: 'AgriSmart',
     sub: 'Crop-yield prediction pipeline',
-    metric: 'R² 0.92', metricLabel: 'yield prediction',
+    note: 'Checked with cross-validation before being served as an API (R² 0.92).',
+    does: ['Yield prediction', 'REST API', 'SQL database'],
     body: 'An end-to-end XGBoost pipeline: feature engineering, cross-validation, model serialization, and production-ready FastAPI REST endpoints over a relational SQL database.',
     tech: ['XGBoost', 'scikit-learn', 'FastAPI', 'SQL'],
     flow: ['Data', 'Features', 'XGBoost', 'API'],
@@ -54,7 +59,7 @@ export const projects = [
     n: '06', year: '',
     title: 'DeepKit-ml',
     sub: 'Machine learning, from first principles',
-    metric: '0', metricLabel: 'frameworks borrowed',
+    does: ['Algorithms by hand', 'Optimisation', 'Pure Python'],
     body: 'A lightweight ML library written from scratch in Python — the core algorithms and their optimisation, implemented by hand to understand what the frameworks are actually doing underneath.',
     tech: ['Python', 'Core algorithms', 'Optimisation'],
     flow: ['Maths', 'Code', 'Test', 'Learn'],

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight, ArrowDown, ArrowUp, ArrowRight, Download, Menu, X, MapPin, Sparkles,
   BrainCircuit, Bot, ScanEye, Database, Workflow, Bus, Leaf, Sprout, Braces, Cpu,
   GraduationCap, BadgeCheck, Github, Linkedin, Mail, Plus, Minus, Asterisk,
-  FlaskConical, Gauge, Rocket, Layers, Wrench, Target,
+  FlaskConical, Gauge, Rocket, Layers, Wrench, Target, ShieldCheck, Briefcase,
 } from 'lucide-react'
 import Checker from './components/Checker.jsx'
 import { EMAIL, GITHUB, LINKEDIN, CV, PHOTO, projects, skills, education } from './data.js'
@@ -25,27 +25,6 @@ function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
-/* Real numbers only, counted up to — never past — the measured value. */
-function Counter({ value, decimals = 0, prefix = '', suffix = '', className = '' }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, amount: 0.5 })
-  const reduce = useReducedMotion()
-  const [n, setN] = useState(reduce ? value : 0)
-  useEffect(() => {
-    if (!inView) return
-    if (reduce) { setN(value); return }
-    let raf; const t0 = performance.now()
-    const tick = (t) => {
-      const p = Math.min((t - t0) / 1300, 1)
-      setN(value * (1 - Math.pow(1 - p, 3)))
-      if (p < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [inView, value, reduce])
-  return <span ref={ref} className={className}>{prefix}{n.toFixed(decimals)}{suffix}</span>
-}
-
 function Pill({ children, className = '' }) {
   return <span className={`label inline-flex items-center gap-2 rounded-full border border-cream/15 bg-cream/6 px-4 py-2 text-fog ${className}`}>{children}</span>
 }
@@ -64,7 +43,7 @@ function SectionHead({ n, kicker, children, aside }) {
   )
 }
 
-const NAV = [['Work', '#work'], ['Flagship', '#flagship'], ['Skills', '#skills'], ['Journey', '#journey']]
+const NAV = [['Roles', '#roles'], ['Work', '#work'], ['Skills', '#skills'], ['Journey', '#journey']]
 
 function Nav() {
   const [open, setOpen] = useState(false)
@@ -162,10 +141,10 @@ function Hero() {
 
             <motion.p {...rise(0.24)} className="mt-7 max-w-[36rem] text-lg leading-relaxed font-medium text-fog">
               Data Science &amp; AI Master's student at Ibn Zohr University. I fine-tune
-              transformers, build LLM systems — and, the part most people skip,{' '}
-              <strong className="font-extrabold text-cream">measure whether they actually work</strong>{' '}
-              on data they have never seen. Then I ship the API, the pipeline and the
-              dashboard around them.
+              transformers and build <strong className="font-extrabold text-cream">LLM systems,
+              computer-vision apps and data pipelines</strong> — then ship the API, the
+              pipeline and the dashboard around them, so a model becomes a product
+              a team can actually use.
             </motion.p>
 
             <motion.div {...rise(0.32)} className="mt-8 flex flex-wrap items-center gap-3">
@@ -187,13 +166,13 @@ function Hero() {
 
             <motion.dl {...rise(0.4)} className="mt-10 grid max-w-[38rem] grid-cols-3 divide-x divide-cream/12">
               {[
-                [<Counter key="a" value={0.881} decimals={3} />, 'Test F1 · MiniLM guardrail'],
-                [<Counter key="b" value={90.7} decimals={1} suffix="%" />, 'Computer-vision accuracy'],
-                [<Counter key="c" value={45} suffix="+" />, 'Endpoints · LLM platform'],
+                ['Python', 'PyTorch · ML & deep learning'],
+                ['LLM & RAG', 'Transformers · LangChain'],
+                ['Kafka · Spark', 'Streaming · pipelines · APIs'],
               ].map(([v, l], i) => (
                 <div key={l} className={i ? 'pl-4 sm:pl-6' : 'pr-4'}>
-                  <dd className="display text-3xl text-cream sm:text-[2.6rem]">{v}</dd>
-                  <dt className="mt-1.5 text-[0.72rem] leading-snug font-bold tracking-wide text-smoke uppercase">{l}</dt>
+                  <dd className="display text-[1.35rem] leading-none text-cream sm:text-[2rem]">{v}</dd>
+                  <dt className="mt-2 text-[0.72rem] leading-snug font-bold tracking-wide text-smoke uppercase">{l}</dt>
                 </div>
               ))}
             </motion.dl>
@@ -208,9 +187,9 @@ function Hero() {
             </div>
 
             <div className="floaty card-line absolute top-[44%] -left-2 sm:top-[22%] rounded-2xl bg-ink/88 px-4 py-3 shadow-2xl backdrop-blur-md sm:-left-8">
-              <p className="label flex items-center gap-1.5 text-ember"><BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Held-out test</p>
-              <p className="display mt-1 text-3xl leading-none">F1 <span className="fire-text">0.881</span></p>
-              <p className="mt-1 text-xs font-bold text-fog">beats DeBERTa · 0.863</p>
+              <p className="label flex items-center gap-1.5 text-ember"><BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Core focus</p>
+              <p className="display mt-1 text-3xl leading-none">LLM <span className="fire-text">&amp; NLP</span></p>
+              <p className="mt-1 text-xs font-bold text-fog">Transformers · RAG · Guardrails</p>
             </div>
 
             <div className="floaty-late card-line absolute -right-1 bottom-[24%] rounded-2xl bg-cream px-4 py-3 text-ink shadow-2xl sm:-right-5">
@@ -264,12 +243,12 @@ const SERVICES = [
   },
   {
     icon: BrainCircuit, title: 'Machine & deep learning',
-    body: 'Models chosen by validation, measured on held-out data, compared against a baseline worth beating. From XGBoost pipelines at R² 0.92 to an ML library written from scratch to know what the frameworks do underneath.',
+    body: 'Training, tuning and packaging models for real use — feature engineering, cross-validation, deep learning in PyTorch, XGBoost pipelines, and an ML library written from scratch to know what the frameworks do underneath.',
     tags: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'Cross-validation'],
   },
   {
     icon: ScanEye, title: 'Computer vision',
-    body: 'Classification and segmentation that ends in front of a user, not in a notebook — CNN and ResNet plant-disease detection at 90.7% test accuracy, served as a real-time Streamlit app.',
+    body: 'Classification and segmentation that ends in front of a user, not in a notebook — CNN and ResNet plant-disease detection from a single leaf photo, served as a real-time Streamlit app.',
     tags: ['OpenCV', 'ResNet', 'YOLO', 'U-Net', 'Faster R-CNN'],
   },
   {
@@ -296,7 +275,7 @@ function WhatIDo() {
                 Final-year Data Science &amp; AI Master's student in Agadir, looking for a{' '}
                 <strong className="font-extrabold text-cream">6-month PFE internship from 5 February 2027</strong>{' '}
                 in applied AI, ML engineering or data science — with a university
-                internship agreement, and numbers I can defend in the room.
+                internship agreement — ready to build, learn fast and own a real piece of the product.
               </p>
             </Reveal>
             <Reveal delay={0.1} className="mt-8">
@@ -357,40 +336,156 @@ function WhatIDo() {
   )
 }
 
-function CompareBar({ name, v, mine }) {
-  // Axis 0.80 → 0.90, and it says so. No silent truncated-bar tricks.
-  const reduce = useReducedMotion()
+const ROLES = [
+  {
+    icon: Rocket, title: 'Applied AI Engineer',
+    body: 'Turn a model into a product people can use: the AI feature, the API around it, the interface, the deployment — and the fixes when real users meet it.',
+    builds: 'AI features · APIs · dashboards',
+    tags: ['Python', 'LLMs', 'FastAPI', 'Docker', 'REST APIs'],
+  },
+  {
+    icon: BrainCircuit, title: 'Machine Learning Engineer',
+    body: 'Train, tune, package and deploy models: data preparation, feature engineering, training pipelines, model serialization and serving.',
+    builds: 'Training pipelines · model serving',
+    tags: ['PyTorch', 'TensorFlow', 'scikit-learn', 'XGBoost', 'Docker'],
+  },
+  {
+    icon: Bot, title: 'NLP / LLM Engineer',
+    body: 'Fine-tune transformers and build language systems: RAG, LangChain applications, text classification, CV parsing — plus guardrails that check what the model says.',
+    builds: 'RAG · guardrails · text systems',
+    tags: ['Transformers', 'LangChain', 'spaCy', 'NLTK', 'Agentic AI'],
+  },
+  {
+    icon: FlaskConical, title: 'Data Scientist',
+    body: 'Explore the data, ask the right question, engineer the features, build the model and explain what it found in language a team can act on.',
+    builds: 'Analysis · prediction · reporting',
+    tags: ['Pandas', 'NumPy', 'SQL', 'Statistics', 'Time series'],
+  },
+  {
+    icon: ScanEye, title: 'Computer Vision Engineer',
+    body: 'Build systems that see: image classification, detection and segmentation, then real-time inference in an app instead of a notebook.',
+    builds: 'Classification · segmentation · apps',
+    tags: ['OpenCV', 'ResNet', 'YOLO', 'U-Net', 'Streamlit'],
+  },
+  {
+    icon: Database, title: 'Data Engineer',
+    body: 'Move and shape the data everything else stands on: streaming ingestion, Spark processing, orchestration, storage and SQL analytics.',
+    builds: 'Streams · pipelines · orchestration',
+    tags: ['Kafka', 'PySpark', 'Airflow', 'Hadoop', 'PostgreSQL'],
+  },
+]
+
+function Roles() {
   return (
-    <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className={`font-extrabold tracking-tight ${mine ? 'text-cream' : 'text-cream/70'}`}>{name}</p>
-        <p className={`display text-4xl ${mine ? 'text-gold' : 'text-cream/60'}`}>{v.toFixed(3)}</p>
+    <section id="roles" className="scroll-mt-24">
+      <div className={`${WRAP} pb-20 sm:pb-24`}>
+        <SectionHead n="01" kicker="Posts I can hold"
+          aside="Final-year Master's student, joining as a PFE intern or junior engineer — honest about the level, clear about the work I can already do in each post.">
+          Roles I'm<br /><span className="fire-text">ready for</span><span className="text-flame">.</span>
+        </SectionHead>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {ROLES.map((r, i) => (
+            <Reveal key={r.title} delay={(i % 3) * 0.07}>
+              <article className={`group relative flex h-full flex-col overflow-hidden rounded-[2rem] p-6 transition-all duration-300 hover:-translate-y-1.5 sm:p-7 ${i === 0
+                ? 'fire-bg shadow-[0_40px_90px_-35px_rgb(255_106_0/0.6)]'
+                : 'card-line bg-panel hover:border-flame/55 hover:shadow-[0_35px_80px_-35px_rgb(255_106_0/0.4)]'}`}>
+                <div className="flex items-center justify-between">
+                  <span className={`grid h-13 w-13 place-items-center rounded-2xl shadow-lg transition-transform group-hover:-rotate-6 ${i === 0 ? 'bg-ink text-flame' : 'bg-flame text-[#1a0900] shadow-flame/30'}`}>
+                    <r.icon className="h-6.5 w-6.5" aria-hidden />
+                  </span>
+                  <span className={`display text-xl ${i === 0 ? 'text-cream/70' : 'text-smoke'}`}>0{i + 1}</span>
+                </div>
+                <h3 className="display mt-5 text-[1.8rem] leading-[1.02]">{r.title}</h3>
+                <p className={`label mt-3 ${i === 0 ? 'text-cream/85' : 'text-ember'}`}>{r.builds}</p>
+                <p className={`mt-3.5 leading-relaxed font-medium ${i === 0 ? 'text-cream/92' : 'text-fog'}`}>{r.body}</p>
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-6">
+                  {r.tags.map((t) => (
+                    <span key={t} className={`rounded-full px-3 py-1.5 text-[0.74rem] font-extrabold tracking-wide ${i === 0 ? 'bg-ink/55 text-cream' : 'bg-cream/7 text-sand'}`}>{t}</span>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <div className="card-line mt-4 flex flex-col items-start gap-4 rounded-[2rem] bg-panel p-6 sm:flex-row sm:items-center sm:p-7">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-cream text-ink">
+              <Briefcase className="h-6 w-6" aria-hidden />
+            </span>
+            <p className="leading-relaxed font-medium text-fog">
+              <strong className="font-extrabold text-cream">One profile, the whole chain:</strong>{' '}
+              data in, model trained, API served, dashboard opened. In a small team that
+              means fewer hand-offs — and someone who understands what breaks, and where.
+            </p>
+            <a href="#contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-flame px-6 py-3.5 font-extrabold text-[#1a0900] transition-transform hover:-translate-y-0.5">
+              Hire the PFE <ArrowUpRight className="h-4.5 w-4.5" aria-hidden />
+            </a>
+          </div>
+        </Reveal>
       </div>
-      <div className="mt-2.5 h-4 overflow-hidden rounded-full bg-black/40">
-        <motion.div className={`h-full rounded-full ${mine ? 'bg-gradient-to-r from-flame to-gold' : 'bg-cream/35'}`}
-          initial={{ width: reduce ? `${(v - 0.8) * 1000}%` : '0%' }}
-          whileInView={{ width: `${(v - 0.8) * 1000}%` }} viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.15 }} />
+    </section>
+  )
+}
+
+const SOLUTIONS = [
+  [Bot, 'An assistant that knows your documents', 'Ask questions in plain language and get answers from your own files — with a guardrail checking the answer against the source.', 'RAG · LangChain · guardrails'],
+  [Briefcase, 'CV and document matching', 'Documents read automatically, understood, and matched to the right offer or file — no more sorting PDFs by hand.', 'Parsing · NLP · matching'],
+  [ScanEye, 'Vision inspection', 'A photo goes in, a clear verdict comes out: disease on a leaf, a defect on a product, an object in an image.', 'OpenCV · ResNet · YOLO'],
+  [Gauge, 'Forecasting and prediction', 'Yield, demand, risk — models built from your history and served through a clean API your team can call.', 'XGBoost · time series · FastAPI'],
+  [Workflow, 'Real-time data pipelines', 'Events streamed, cleaned and processed as they happen, ready for alerts and SQL analytics.', 'Kafka · Spark · Airflow'],
+  [Layers, 'APIs and dashboards', 'The part people actually touch: secure endpoints, accounts and roles, live notifications, a dashboard that makes sense.', 'FastAPI · PostgreSQL · Docker'],
+]
+
+function Solutions() {
+  return (
+    <section id="build" className="scroll-mt-24">
+      <div className={`${WRAP} pb-20 sm:pb-24`}>
+        <SectionHead n="02" kicker="For a company or a client"
+          aside="Plain language, real systems. Every one of these comes from a project I have actually built — the proof is further down the page.">
+          What I can<br /><span className="fire-text">build for you</span><span className="text-flame">.</span>
+        </SectionHead>
+        <div className="mt-12 grid gap-3 md:grid-cols-2">
+          {SOLUTIONS.map(([Icon, t, b, tags], i) => (
+            <Reveal key={t} delay={(i % 2) * 0.06}>
+              <div className="card-line group flex h-full gap-5 rounded-[1.8rem] bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-flame/55 sm:p-7">
+                <span className={`grid h-13 w-13 shrink-0 place-items-center rounded-2xl shadow-lg transition-transform group-hover:-rotate-6 ${i % 2 ? 'bg-cream text-ink' : 'bg-flame text-[#1a0900] shadow-flame/30'}`}>
+                  <Icon className="h-6.5 w-6.5" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="display text-[1.55rem] leading-[1.05]">{t}</h3>
+                  <p className="mt-2.5 leading-relaxed font-medium text-fog">{b}</p>
+                  <p className="label mt-3.5 text-ember">{tags}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
 
 function Flagship() {
+  const steps = [
+    ['01', 'Source', 'The trusted text — a document, a record, the passage the answer must stay faithful to.'],
+    ['02', 'Generated', 'What the language model actually said, fluent and confident whether it is right or not.'],
+    ['03', 'MiniLM check', 'A fine-tuned transformer reads both together and compares the meaning, not just the words.'],
+    ['04', 'Verdict', 'Consistent, or contradiction — flagged before the sentence ever reaches a user.'],
+  ]
   return (
     <section id="flagship" className="scroll-mt-24">
       <div className={`${WRAP} pb-20 sm:pb-24`}>
         <Reveal>
           <div className="fire-bg relative overflow-hidden rounded-[2.6rem] p-5 shadow-[0_60px_130px_-45px_rgb(168_30_18/0.8)] sm:p-10 lg:p-12">
             <div className="dots absolute inset-0 opacity-40" aria-hidden />
-            <p aria-hidden className="display pointer-events-none absolute -top-4 right-2 hidden sm:block text-[9rem] leading-none text-cream/10 select-none sm:text-[13rem]">0.881</p>
+            <p aria-hidden className="display pointer-events-none absolute -top-4 right-2 hidden text-[9rem] leading-none text-cream/10 select-none sm:block sm:text-[12rem]">LLM</p>
             <div className="relative">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="label rounded-full bg-ink px-4 py-2 text-gold">Flagship · Defended Dec 2026</span>
-                <span className="label rounded-full border border-cream/35 px-4 py-2 text-cream">PyTorch · MiniLM</span>
+                <span className="label rounded-full border border-cream/35 px-4 py-2 text-cream">PyTorch · Transformers · MiniLM</span>
               </div>
               <h2 className="display mt-7 max-w-4xl text-[clamp(2.9rem,6.6vw,6rem)] leading-[0.9]">
-                Catching hallucinations<br />before users do<span className="text-ink">.</span>
+                I build guardrails<br />for LLMs<span className="text-ink">.</span>
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed font-semibold text-cream/90">
                 <em className="not-italic underline decoration-ink/60 decoration-4 underline-offset-4">Detection of Hallucinations by Contradiction</em> — my part of a team
@@ -398,37 +493,50 @@ function Flagship() {
                 knowledge distillation, to decide whether a generated statement betrays its source.
               </p>
 
-              <dl className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                {[[0.881, 'Test F1'], [0.907, 'Recall'], [0.877, 'Accuracy'], [0.857, 'Precision']].map(([v, l]) => (
-                  <div key={l} className="rounded-[1.6rem] bg-ink/72 p-5 backdrop-blur-sm sm:p-6">
-                    <dd className="display text-[2.7rem] leading-none sm:text-6xl"><Counter value={v} decimals={3} /></dd>
-                    <dt className="label mt-2.5 text-gold">{l}</dt>
+              <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {steps.map(([n, t, b], i) => (
+                  <div key={n} className="relative rounded-[1.6rem] bg-ink/72 p-5 backdrop-blur-sm sm:p-6">
+                    <div className="flex items-center justify-between">
+                      <span className="display text-2xl text-gold">{n}</span>
+                      {i === 3
+                        ? <ShieldCheck className="h-6 w-6 text-flame" aria-hidden />
+                        : <ArrowRight className="h-5 w-5 text-cream/40" aria-hidden />}
+                    </div>
+                    <h3 className="display mt-4 text-[1.65rem] leading-none">{t}</h3>
+                    <p className="mt-3 text-sm leading-relaxed font-medium text-cream/80">{b}</p>
                   </div>
                 ))}
-              </dl>
+              </div>
 
               <div className="mt-3 grid gap-3 lg:grid-cols-12">
                 <div className="rounded-[1.6rem] bg-ink/72 p-6 backdrop-blur-sm sm:p-7 lg:col-span-7">
-                  <p className="label text-gold">Smaller model. Bigger F1.</p>
-                  <div className="mt-6 space-y-7">
-                    <CompareBar name="MiniLM, fine-tuned — mine" v={0.881} mine />
-                    <CompareBar name="DeBERTa NLI baseline, tuned threshold" v={0.863} />
-                  </div>
-                  <div className="label mt-4 flex justify-between text-cream/50">
-                    <span>Test F1 · 0.80</span><span>0.85</span><span>0.90</span>
-                  </div>
-                  <p className="mt-6 leading-relaxed font-medium text-cream/85">
-                    Not by luck: strategies and learning rates competed, and the champion was
-                    selected by <strong className="font-extrabold text-cream">validation F1 (0.8845)</strong> — never by
-                    peeking at the test set. Recall above precision is the right shape for a
-                    guardrail: flagging a good sentence costs a second look; missing a
-                    contradiction costs trust.
+                  <p className="label text-gold">My part · How I built it</p>
+                  <ul className="mt-5 space-y-3">
+                    {[
+                      'Fine-tuned MiniLM for binary contradiction detection — source and statement in, one clear verdict out.',
+                      'Compared fine-tuning strategies and learning rates, and chose the configuration systematically.',
+                      'Studied where the model fails, and the trade-off of a small distilled model against a larger baseline.',
+                      'Presented and defended the work — the architecture, the choices, and what I would improve next.',
+                    ].map((t) => (
+                      <li key={t} className="flex gap-3 leading-relaxed font-medium text-cream/88">
+                        <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-flame" aria-hidden /> {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 text-sm font-medium text-cream/55">
+                    Tested on statements it had never seen: F1 0.881, ahead of a larger
+                    DeBERTa baseline at 0.863.
                   </p>
+                  <div className="mt-6 flex flex-wrap gap-1.5">
+                    {['PyTorch', 'Transformers', 'MiniLM', 'Fine-tuning', 'NLP', 'Python'].map((t) => (
+                      <span key={t} className="rounded-full bg-cream/10 px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-cream">{t}</span>
+                    ))}
+                  </div>
                 </div>
                 <div className="grid gap-3 lg:col-span-5">
                   {[
                     ['The problem', 'A language model can contradict its own source and still sound fluent, confident and completely plausible. In a medical, legal or financial system, that sentence is not a quirk — it is the failure mode.'],
-                    ['The guardrail', 'Give it a source and a generated statement; it returns a verdict you can actually put in front of a user — from a distilled model small enough to run where the answers are.'],
+                    ['The function', 'A small, fast checker that sits between the model and the user: every generated statement is compared with its source, and contradictions are flagged instead of published.'],
                   ].map(([t, b]) => (
                     <div key={t} className="rounded-[1.6rem] bg-cream p-6 text-ink sm:p-7">
                       <p className="label text-wine">{t}</p>
@@ -466,7 +574,7 @@ function Work() {
   return (
     <section id="work" className="scroll-mt-24">
       <div className={`${WRAP} pb-20 sm:pb-24`}>
-        <SectionHead n="02" kicker="Selected work"
+        <SectionHead n="03" kicker="Selected work"
           aside="Systems, not notebooks. Every project ends in an API, an app, a stream or a dashboard someone can actually open.">
           Work that <span className="fire-text">ships</span><span className="text-flame">.</span>
         </SectionHead>
@@ -486,19 +594,22 @@ function Work() {
                       </span>
                       <p className="label text-ember">{p.n}{p.year && ` · ${p.year}`}</p>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <p className="display fire-text text-4xl leading-none sm:text-5xl">{p.metric}</p>
-                      <p className="label mt-1.5 text-smoke">{p.metricLabel}</p>
-                    </div>
+                    <span className="label hidden shrink-0 rounded-full border border-flame/45 px-3.5 py-2 text-ember sm:inline-flex">What it does</span>
                   </div>
 
                   <h3 className={`display relative mt-6 leading-[0.95] ${p.wide ? 'text-4xl sm:text-6xl' : 'text-[2rem] sm:text-4xl'}`}>{p.title}</h3>
                   <p className="relative mt-2.5 font-extrabold tracking-tight text-ember">{p.sub}</p>
+                  <div className="relative mt-4 flex flex-wrap gap-1.5">
+                    {p.does.map((d) => (
+                      <span key={d} className="rounded-full bg-flame px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-[#1a0900]">{d}</span>
+                    ))}
+                  </div>
 
                   {p.specs ? (
                     <div className="relative mt-5 grid gap-8 lg:grid-cols-12">
                       <div className="lg:col-span-7">
                         <p className="leading-relaxed font-medium text-fog">{p.body}</p>
+                        {p.note && <p className="mt-3 text-sm font-medium text-smoke">{p.note}</p>}
                         <div className="mt-7"><FlowChips steps={p.flow} /></div>
                       </div>
                       <dl className="grid content-start gap-2 lg:col-span-5">
@@ -513,6 +624,7 @@ function Work() {
                   ) : (
                     <>
                       <p className="relative mt-4 leading-relaxed font-medium text-fog">{p.body}</p>
+                      {p.note && <p className="relative mt-3 text-sm font-medium text-smoke">{p.note}</p>}
                       <div className="relative mt-auto pt-8"><FlowChips steps={p.flow} /></div>
                     </>
                   )}
@@ -549,7 +661,7 @@ function Work() {
               <strong className="display mr-2 text-2xl tracking-wide text-cream">ADIA-01</strong>
               A team project on distributed, real-time bank-fraud detection over PaySim —
               Kafka, MinIO/Hudi medallion storage, Spark MLlib. My part: Airflow orchestration
-              and the dashboard. <span className="font-bold text-ember">In progress — no numbers claimed until they are measured.</span>
+              and the dashboard. <span className="font-bold text-ember">In progress — orchestration and dashboard are my piece to build.</span>
             </p>
           </div>
         </Reveal>
@@ -560,9 +672,9 @@ function Work() {
 
 function Approach() {
   const rules = [
-    [Target, '01', 'Choose by validation, not vibes', 'Strategies and learning rates compete on validation data. The champion earns its place — it is never picked because its test score looked nice.'],
-    [FlaskConical, '02', 'Held-out, or it didn’t happen', 'Accuracy on training data is a memory test. Every number on this page comes from data the model had not seen, next to a baseline worth beating.'],
-    [Rocket, '03', 'The model is half the job', 'FastAPI endpoints, Docker, audit logs, checkpointed streams, dashboards. The unglamorous half is exactly where trust is kept.'],
+    [Target, '01', 'Start from the problem', 'Who uses this, what goes in, what must come out, what happens when it is wrong? The model is chosen after those answers, not before.'],
+    [FlaskConical, '02', 'Test before trusting', 'New examples, edge cases, failures looked at one by one. A model I have not tried to break is a model I do not understand yet.'],
+    [Rocket, '03', 'The model is half the job', 'FastAPI endpoints, Docker, audit logs, checkpointed streams, dashboards. The unglamorous half is what turns a notebook into a product.'],
   ]
   return (
     <section>
@@ -592,9 +704,9 @@ function Skills() {
   return (
     <section id="skills" className="scroll-mt-24">
       <div className={`${WRAP} pb-20 sm:pb-24`}>
-        <SectionHead n="03" kicker="The toolbox"
-          aside="Straight from the CV — nothing padded, no skill bars invented at 90%. If it's here, a project above used it.">
-          Tools behind<br />the <span className="fire-text">numbers</span><span className="text-flame">.</span>
+        <SectionHead n="04" kicker="The toolbox"
+          aside="Straight from my CV, grouped by what I use them for — language, vision, data, deployment and the maths underneath.">
+          Tools behind<br />the <span className="fire-text">work</span><span className="text-flame">.</span>
         </SectionHead>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map(([cat, items], i) => {
@@ -624,7 +736,7 @@ function Skills() {
             <span className="label rounded-full bg-cream px-5 py-3 text-ink">Arabic · English · French</span>
             <span className="label rounded-full border border-cream/18 px-5 py-3 text-fog">Jupyter · Colab · VS Code · Git / GitHub</span>
             <span className="label inline-flex items-center gap-2 rounded-full border border-flame/50 px-5 py-3 text-ember">
-              <Gauge className="h-4 w-4" aria-hidden /> Evaluated honestly, shipped end to end
+              <Gauge className="h-4 w-4" aria-hidden /> Models · APIs · Pipelines · Dashboards
             </span>
           </div>
         </Reveal>
@@ -637,7 +749,7 @@ function Journey() {
   return (
     <section id="journey" className="scroll-mt-24">
       <div className={`${WRAP} pb-20 sm:pb-24`}>
-        <SectionHead n="04" kicker="The journey"
+        <SectionHead n="05" kicker="The journey"
           aside="Laayoune to Agadir, computer science to data science — and, from February 2027, hopefully your team.">
           Education <span className="outline-cream">&amp;</span><br /><span className="fire-text">next step</span><span className="text-flame">.</span>
         </SectionHead>
@@ -707,14 +819,14 @@ function Contact() {
             <div className="dots absolute inset-0 opacity-50" aria-hidden />
             <div className="relative">
               <span className="label inline-flex items-center gap-2 rounded-full bg-flame px-4 py-2 text-[#1a0900]">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden /> Fully measured
+                <Sparkles className="h-3.5 w-3.5" aria-hidden /> Open to PFE · Feb 2027
               </span>
               <h2 className="display mx-auto mt-8 max-w-5xl text-[clamp(2.9rem,8vw,7.5rem)] leading-[0.9]">
                 Let's build<br className="hidden sm:block" /> something that<br className="hidden sm:block" /> <span className="fire-text">actually works</span><span className="text-flame">.</span>
               </h2>
               <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed font-medium text-fog">
                 If your team is putting a model in front of real users — and wants someone
-                who asks “how do we know it works?” before “how fast can we ship it?” —
+                who can build the model, the API, the pipeline and the dashboard around it —
                 I would like to talk.
               </p>
               <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
@@ -767,6 +879,8 @@ export default function App() {
         <Hero />
         <Marquee />
         <WhatIDo />
+        <Roles />
+        <Solutions />
         <Flagship />
         <Work />
         <Approach />

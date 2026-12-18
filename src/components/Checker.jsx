@@ -9,22 +9,22 @@ const CASES = [
     id: 'A',
     source: [['The trial enrolled '], ['240', 1], [' patients in 2024.']],
     generated: [['The trial enrolled '], ['420', 1], [' patients in 2024.']],
-    verdict: 'Contradiction', bad: true, signal: 0.92,
+    verdict: 'Contradiction', bad: true, signal: 90,
     why: 'One number changed. Everything else reads perfectly — which is exactly why hallucinations survive a skim.',
   },
   {
     id: 'B',
     source: [['Revenue rose '], ['8%', 1], [' in the third quarter.']],
     generated: [['Revenue '], ['increased by eight percent', 1], [' in Q3.']],
-    verdict: 'Consistent', bad: false, signal: 0.07,
+    verdict: 'Consistent', bad: false, signal: 8,
     why: 'Different words, same claim. A guardrail has to understand meaning, not just match strings.',
   },
   {
     id: 'C',
     source: [['The treatment is '], ['not approved', 1], [' for children.']],
     generated: [['The treatment is '], ['approved', 1], [' for children.']],
-    verdict: 'Contradiction', bad: true, signal: 0.97,
-    why: 'Three letters — “not” — flip the meaning entirely. Recall is the metric that matters here.',
+    verdict: 'Contradiction', bad: true, signal: 96,
+    why: 'Three letters — “not” — flip the meaning entirely. That is exactly the sentence a guardrail must never wave through.',
   },
 ]
 
@@ -84,7 +84,7 @@ export default function Checker() {
             </p>
             <div className={`mt-5 h-2.5 w-full overflow-hidden rounded-full ${c.bad ? 'bg-black/35' : 'bg-ink/15'}`} aria-hidden>
               <motion.div className={`h-full rounded-full ${c.bad ? 'bg-cream' : 'bg-wine'}`}
-                initial={{ width: reduce ? `${c.signal * 100}%` : '0%' }} animate={{ width: `${c.signal * 100}%` }}
+                initial={{ width: reduce ? `${c.signal}%` : '0%' }} animate={{ width: `${c.signal}%` }}
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }} />
             </div>
             <p className={`mt-4 text-sm leading-relaxed font-medium ${c.bad ? 'text-cream/90' : 'text-ink/75'}`}>{c.why}</p>
@@ -92,7 +92,7 @@ export default function Checker() {
         </motion.div>
       </AnimatePresence>
       <p className="px-5 pb-5 font-mono text-[0.68rem] tracking-wide text-smoke sm:px-7">
-        Illustrative pairs and signal — not live inference. The real model and its measured numbers are right above.
+        Illustrative pairs and signal — not live inference. It shows the job the guardrail does: compare the claim with its source, then give a verdict.
       </p>
     </div>
   )

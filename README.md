@@ -9,24 +9,24 @@ thesis internship in Applied AI, ML Engineering or Data Science, available
 
 ## What's inside
 
-- **Flagship case study** — *Detection of Hallucinations by Contradiction*:
+- **Skills and roles first** — what I do, the posts I can hold (applied AI,
+  ML engineering, data science, NLP / LLM, computer vision, data
+  engineering), and the toolbox behind the work.
+- **Flagship function** — *Detection of Hallucinations by Contradiction*:
   a fine-tuned MiniLM guardrail that checks whether a generated statement
-  contradicts its source (held-out test F1 **0.881**, recall **0.907**, vs a
-  DeBERTa NLI baseline at 0.863), with an interactive illustration of the idea.
-- **Selected work** — an LLM candidate-matching platform (45+ endpoints),
-  a Kafka/Spark real-time bus tracker, plant-disease computer vision
-  (90.7% test accuracy), an XGBoost crop-yield pipeline (R² 0.92), and an
-  ML library written from scratch.
-- Approach, skills, education — every number measured on held-out data,
-  nothing padded.
-
+  contradicts its source, with an interactive illustration of how it works.
+- **Selected work** — what each system does: an LLM candidate-matching
+  platform, a Kafka/Spark real-time bus tracker, plant-disease computer
+  vision, an XGBoost crop-yield pipeline, and an ML library written from
+  scratch.
+- Approach, skills, education — functions and skills, nothing padded.
 ## Stack
 
 React · Vite · Tailwind CSS · Framer Motion · Lucide
 
 Bold design system built from the portrait itself: warm black, burgundy
 burning into vivid orange, Anton poster type, Archivo for text, JetBrains
-Mono for labels. Rounded cards, marquee, animated real metrics, an
+Mono for labels. Rounded cards, marquee, role cards, an
 interactive contradiction checker. Responsive, keyboard-accessible, and
 `prefers-reduced-motion` aware.
 
