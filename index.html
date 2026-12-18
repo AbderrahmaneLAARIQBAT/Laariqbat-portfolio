@@ -16,10 +16,41 @@
     <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <!-- Variable Archivo (one file, not six weights; 900 was never used),
+         loaded without blocking first paint: the shell below shows at once
+         in system fonts, the real faces swap in when they arrive. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="image" href="%BASE_URL%profile.jpg" fetchpriority="high" />
+    <style>
+      /* Instant shell: painted from the HTML itself, replaced by React.
+         No more black void while the JavaScript travels. */
+      html{background:#0b0708}body{margin:0;background:#0b0708;color:#fff6ee;font-family:Archivo,system-ui,sans-serif}
+      .sh{position:relative;overflow:hidden;background:radial-gradient(58rem 34rem at 88% -6%,rgb(122 20 40/.55),transparent 62%),radial-gradient(38rem 26rem at -8% 34%,rgb(255 106 0/.16),transparent 60%)}
+      .sh-w{max-width:1320px;margin:0 auto;padding:7rem 1.25rem 3rem}
+      .sh-b{display:inline-flex;gap:.5rem;align-items:center;background:#ff6a00;color:#1a0900;border-radius:999px;padding:.55rem 1rem;font:700 .68rem ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+      .sh-n{margin:1.75rem 0 0;color:#ff8f3f;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+      .sh-h{margin:.75rem 0 0;font-family:Anton,"Arial Narrow",Archivo,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(3.7rem,8vw,7.6rem);line-height:.88}
+      .sh-f{background:linear-gradient(92deg,#ff3d00,#ff6a00 42%,#ffb03a);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .sh-o{color:transparent;-webkit-text-stroke:1.5px rgb(255 246 238/.48)}
+      .sh-p{margin:1.75rem 0 0;max-width:36rem;font-size:1.125rem;line-height:1.7;color:#cdb6ab;font-weight:500}
+      .sh-i{display:block;width:100%;max-width:470px;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;border-radius:999px 999px 2rem 2rem;margin:3rem auto 0;background:#430b19}
+      @media(min-width:640px){.sh-w{padding:9rem 2rem 3rem}}
+      @media(min-width:1024px){.sh-g{display:grid;grid-template-columns:7fr 5fr;gap:2rem;align-items:center}.sh-i{margin:0 auto}}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="sh" aria-hidden="true"><div class="sh-w"><div class="sh-g">
+        <div>
+          <span class="sh-b">● Open to a 6-month PFE</span>
+          <p class="sh-n">Hey, I'm Abderrahmane Laariqbat</p>
+          <p class="sh-h">AI <span class="sh-f">Engineer</span><br />&amp; Data<br /><span class="sh-o">Scientist</span></p>
+          <p class="sh-p">Data Science &amp; AI Master's student at Ibn Zohr University. I fine-tune transformers and build LLM systems, computer-vision apps and data pipelines.</p>
+        </div>
+        <img class="sh-i" src="%BASE_URL%profile.jpg" alt="" width="960" height="960" fetchpriority="high" />
+      </div></div></div>
+    </div>
     <noscript><p style="font-family:sans-serif;padding:2rem">Abderrahmane Laariqbat — AI Engineer &amp; Data Scientist, Agadir. Contact: abderrahmanelaariqbat@gmail.com</p></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

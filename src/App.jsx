@@ -1,13 +1,14 @@
-import { useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { useState, lazy, Suspense } from 'react'
+import { m as motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight, ArrowDown, ArrowUp, ArrowRight, Download, Menu, X, MapPin, Sparkles,
   BrainCircuit, Bot, ScanEye, Database, Workflow, Bus, Leaf, Sprout, Braces, Cpu,
   GraduationCap, BadgeCheck, Github, Linkedin, Mail, Plus, Minus, Asterisk,
   FlaskConical, Gauge, Rocket, Layers, Wrench, Target, ShieldCheck, Briefcase,
 } from 'lucide-react'
-import Checker from './components/Checker.jsx'
-import RealModel from './components/RealModel.jsx'
+// Far below the fold: split out of the first-load bundle.
+const Checker = lazy(() => import('./components/Checker.jsx'))
+const RealModel = lazy(() => import('./components/RealModel.jsx'))
 import { EMAIL, GITHUB, LINKEDIN, CV, PHOTO, projects, skills, education } from './data.js'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -113,9 +114,12 @@ function PFERing() {
 
 function Hero() {
   const reduce = useReducedMotion()
+  // Visible from the first frame: the inline shell in index.html already
+  // showed this hero, so fading in from opacity 0 would blank the screen
+  // a second time. A short settle, no fade.
   const rise = (d) => reduce ? {} : {
-    initial: { opacity: 0, y: 36 }, animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, ease: EASE, delay: d },
+    initial: { y: 14 }, animate: { y: 0 },
+    transition: { duration: 0.55, ease: EASE, delay: d * 0.4 },
   }
   return (
     <section id="top" className="wine-glow relative overflow-hidden">
@@ -183,7 +187,7 @@ function Hero() {
             <div className="fire-bg absolute -top-8 -right-4 h-72 w-72 rounded-full opacity-90 blur-[2px] sm:h-96 sm:w-96" aria-hidden />
             <div className="absolute -bottom-10 -left-10 h-52 w-52 rounded-full bg-wine/70 blur-2xl" aria-hidden />
             <div className="relative rounded-t-[999px] rounded-b-[2.2rem] bg-gradient-to-b from-flame via-wine to-panel p-[3px] shadow-[0_50px_110px_-35px_rgb(0_0_0/0.95)]">
-              <img src={PHOTO} alt="Abderrahmane Laariqbat, smiling, arms crossed" width="960" height="960"
+              <img src={PHOTO} alt="Abderrahmane Laariqbat, smiling, arms crossed" width="960" height="960" fetchPriority="high"
                 className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[2rem] object-cover object-[50%_16%]" />
             </div>
 
@@ -547,8 +551,10 @@ function Flagship() {
                 </div>
               </div>
 
-              <div className="mt-3"><Checker /></div>
-              <div className="mt-3"><RealModel /></div>
+              <Suspense fallback={<div className="mt-3 min-h-[28rem] rounded-[1.6rem] bg-ink/30" aria-hidden />}>
+                <div className="mt-3"><Checker /></div>
+                <div className="mt-3"><RealModel /></div>
+              </Suspense>
             </div>
           </div>
         </Reveal>

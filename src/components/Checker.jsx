@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { m as motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ShieldAlert, ShieldCheck, ArrowRight, Zap } from 'lucide-react'
 
 // The idea behind the flagship, made touchable. The sentences and the signal

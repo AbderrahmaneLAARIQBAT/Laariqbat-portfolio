@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { ShieldAlert, ShieldCheck, ShieldQuestion, Cpu, Play, LoaderCircle, TriangleAlert, Lock, Languages, MousePointerClick } from 'lucide-react'
 
 // The real thing, beside the illustrative cases above: Abderrahmane's
