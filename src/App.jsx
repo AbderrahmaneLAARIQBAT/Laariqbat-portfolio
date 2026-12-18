@@ -136,7 +136,7 @@ function Hero() {
             <motion.h1 {...rise(0.14)} className="display mt-3 text-[clamp(3.7rem,8vw,7.6rem)] leading-[0.88]">
               AI <span className="fire-text">Engineer</span><br />
               &amp; Data<br />
-              <span className="outline-cream">Scientist</span><span className="text-flame">.</span>
+              <span className="outline-cream">Scientist</span>
             </motion.h1>
 
             <motion.p {...rise(0.24)} className="mt-7 max-w-[36rem] text-lg leading-relaxed font-medium text-fog">
@@ -186,13 +186,13 @@ function Hero() {
                 className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[2rem] object-cover object-[50%_16%]" />
             </div>
 
-            <div className="floaty card-line absolute top-[44%] -left-2 sm:top-[22%] rounded-2xl bg-ink/88 px-4 py-3 shadow-2xl backdrop-blur-md sm:-left-8">
+            <div className="floaty card-line absolute top-[50%] -left-2 sm:top-[55%] rounded-2xl bg-ink/88 px-4 py-3 shadow-2xl backdrop-blur-md sm:-left-6 xl:-left-12">
               <p className="label flex items-center gap-1.5 text-ember"><BadgeCheck className="h-3.5 w-3.5" aria-hidden /> Core focus</p>
               <p className="display mt-1 text-3xl leading-none">LLM <span className="fire-text">&amp; NLP</span></p>
               <p className="mt-1 text-xs font-bold text-fog">Transformers · RAG · Guardrails</p>
             </div>
 
-            <div className="floaty-late card-line absolute -right-1 bottom-[24%] rounded-2xl bg-cream px-4 py-3 text-ink shadow-2xl sm:-right-5">
+            <div className="floaty-late card-line absolute -right-1 bottom-[6%] rounded-2xl bg-cream px-4 py-3 text-ink shadow-2xl sm:bottom-[18%] sm:-right-5">
               <p className="label text-wine">Master's · Ibn Zohr</p>
               <p className="mt-1 text-sm font-extrabold tracking-tight">Data Science &amp; AI</p>
             </div>
@@ -203,7 +203,7 @@ function Hero() {
 
         <motion.p {...rise(0.45)} aria-hidden
           className="display relative z-10 mt-16 text-center text-[clamp(3.9rem,13.6vw,12.8rem)] leading-[0.82] whitespace-nowrap sm:mt-20">
-          Laari<span className="fire-text">q</span>bat<span className="text-flame">.</span>
+          Laari<span className="fire-text">q</span>bat
         </motion.p>
 
         <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 pb-12 lg:grid-cols-4">
@@ -268,8 +268,8 @@ function WhatIDo() {
             <Reveal>
               <Pill><span className="h-2 w-2 rounded-full bg-flame" /> What I do</Pill>
               <h2 className="display mt-5 text-[clamp(2.7rem,5.4vw,4.8rem)] leading-[0.92]">
-                Models are<br />half the job<span className="text-flame">.</span><br />
-                <span className="fire-text">I build both halves.</span>
+                Models are<br />half the job<br />
+                <span className="fire-text">I build both halves</span>
               </h2>
               <p className="mt-6 max-w-md leading-relaxed font-medium text-fog">
                 Final-year Data Science &amp; AI Master's student in Agadir, looking for a{' '}
@@ -381,7 +381,7 @@ function Roles() {
       <div className={`${WRAP} pb-20 sm:pb-24`}>
         <SectionHead n="01" kicker="Posts I can hold"
           aside="Final-year Master's student, joining as a PFE intern or junior engineer — honest about the level, clear about the work I can already do in each post.">
-          Roles I'm<br /><span className="fire-text">ready for</span><span className="text-flame">.</span>
+          Roles I'm<br /><span className="fire-text">ready for</span>
         </SectionHead>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ROLES.map((r, i) => (
@@ -442,7 +442,7 @@ function Solutions() {
       <div className={`${WRAP} pb-20 sm:pb-24`}>
         <SectionHead n="02" kicker="For a company or a client"
           aside="Plain language, real systems. Every one of these comes from a project I have actually built — the proof is further down the page.">
-          What I can<br /><span className="fire-text">build for you</span><span className="text-flame">.</span>
+          What I can<br /><span className="fire-text">build for you</span>
         </SectionHead>
         <div className="mt-12 grid gap-3 md:grid-cols-2">
           {SOLUTIONS.map(([Icon, t, b, tags], i) => (
@@ -485,10 +485,10 @@ function Flagship() {
                 <span className="label rounded-full border border-cream/35 px-4 py-2 text-cream">PyTorch · Transformers · MiniLM</span>
               </div>
               <h2 className="display mt-7 max-w-4xl text-[clamp(2.9rem,6.6vw,6rem)] leading-[0.9]">
-                I build guardrails<br />for LLMs<span className="text-ink">.</span>
+                I build guardrails<br />for LLMs
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed font-semibold text-cream/90">
-                <em className="not-italic underline decoration-ink/60 decoration-4 underline-offset-4">Detection of Hallucinations by Contradiction</em> — my part of a team
+                <strong className="font-extrabold text-cream">Detection of Hallucinations by Contradiction</strong> — my part of a team
                 project supervised by Pr. Anass Garbaz: fine-tuning MiniLM, a model based on
                 knowledge distillation, to decide whether a generated statement betrays its source.
               </p>
@@ -576,7 +576,7 @@ function Work() {
       <div className={`${WRAP} pb-20 sm:pb-24`}>
         <SectionHead n="03" kicker="Selected work"
           aside="Systems, not notebooks. Every project ends in an API, an app, a stream or a dashboard someone can actually open.">
-          Work that <span className="fire-text">ships</span><span className="text-flame">.</span>
+          Work that <span className="fire-text">ships</span>
         </SectionHead>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -706,7 +706,7 @@ function Skills() {
       <div className={`${WRAP} pb-20 sm:pb-24`}>
         <SectionHead n="04" kicker="The toolbox"
           aside="Straight from my CV, grouped by what I use them for — language, vision, data, deployment and the maths underneath.">
-          Tools behind<br />the <span className="fire-text">work</span><span className="text-flame">.</span>
+          Tools behind<br />the <span className="fire-text">work</span>
         </SectionHead>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map(([cat, items], i) => {
@@ -751,7 +751,7 @@ function Journey() {
       <div className={`${WRAP} pb-20 sm:pb-24`}>
         <SectionHead n="05" kicker="The journey"
           aside="Laayoune to Agadir, computer science to data science — and, from February 2027, hopefully your team.">
-          Education <span className="outline-cream">&amp;</span><br /><span className="fire-text">next step</span><span className="text-flame">.</span>
+          Education <span className="outline-cream">&amp;</span><br /><span className="fire-text">next step</span>
         </SectionHead>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-12">
@@ -784,7 +784,7 @@ function Journey() {
               <div className="dots absolute inset-0 opacity-40" aria-hidden />
               <div className="relative">
                 <p className="label inline-flex rounded-full bg-ink px-4 py-2 text-gold">The internship</p>
-                <p className="display mt-6 text-5xl leading-[0.92] sm:text-6xl">5 Feb<br />2027<span className="text-ink">.</span></p>
+                <p className="display mt-6 text-5xl leading-[0.92] sm:text-6xl">5 Feb<br />2027</p>
                 <dl className="mt-8 space-y-2.5">
                   {[
                     ['Looking for', '6-month PFE / Master’s thesis internship'],
@@ -822,7 +822,7 @@ function Contact() {
                 <Sparkles className="h-3.5 w-3.5" aria-hidden /> Open to PFE · Feb 2027
               </span>
               <h2 className="display mx-auto mt-8 max-w-5xl text-[clamp(2.9rem,8vw,7.5rem)] leading-[0.9]">
-                Let's build<br className="hidden sm:block" /> something that<br className="hidden sm:block" /> <span className="fire-text">actually works</span><span className="text-flame">.</span>
+                Let's build<br className="hidden sm:block" /> something that<br className="hidden sm:block" /> <span className="fire-text">actually works</span>
               </h2>
               <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed font-medium text-fog">
                 If your team is putting a model in front of real users — and wants someone
