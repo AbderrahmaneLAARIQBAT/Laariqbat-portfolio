@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ShieldAlert, ShieldCheck, Cpu, Play, LoaderCircle, TriangleAlert, Lock, Languages, Gauge, MousePointerClick } from 'lucide-react'
+import { ShieldAlert, ShieldCheck, ShieldQuestion, Cpu, Play, LoaderCircle, TriangleAlert, Lock, Languages, MousePointerClick } from 'lucide-react'
 
 // The real thing, beside the illustrative cases above: Abderrahmane's
 // fine-tuned MiniLM, exported to ONNX and run entirely in the visitor's
@@ -36,9 +36,9 @@ const NOTES = [
     body: 'The model runs entirely in your browser. What you type is never sent to a server — there is no server.',
   },
   {
-    icon: Gauge,
-    title: 'How to read the score',
-    body: 'Close to 1 means contradiction. Close to 0 means the statement agrees with the source. Near the middle, the model is unsure.',
+    icon: ShieldCheck,
+    title: 'How to read it',
+    body: 'You get one verdict and a percentage: how sure the model is. High means confident — near 50%, it honestly says unsure instead of guessing.',
   },
   {
     icon: Languages,
@@ -89,8 +89,22 @@ export default function RealModel() {
     worker.current.postMessage({ source: source.trim(), generated: generated.trim(), id })
   }
 
-  const bad = result !== null && result >= 0.5
-  const unsure = result !== null && result > 0.35 && result < 0.65
+  // Same language as the static cases above: one verdict word, a simple
+  // bar, one plain sentence — plus the score as a whole percentage, never
+  // a decimal. The percentage is always confidence in the verdict shown
+  // (a consistent pair reads "99% sure", not "1% contradiction"), the bar
+  // matches it, and the middle band is an honest "unsure". Capped at 99%:
+  // a research model never gets to claim certainty.
+  const verdict = result === null ? null : result > 0.6
+    ? { word: 'Contradiction', icon: ShieldAlert, card: 'fire-bg', label: 'text-cream/80', track: 'bg-black/35', bar: 'bg-cream', text: 'text-cream/90',
+        why: 'The statement does not match the source — in a real system, this is where the guardrail stops the answer instead of publishing it.' }
+    : result < 0.4
+      ? { word: 'Consistent', icon: ShieldCheck, card: 'bg-cream text-ink', label: 'text-ink/60', track: 'bg-ink/15', bar: 'bg-wine', text: 'text-ink/75',
+          why: 'The statement agrees with the source, so this one can go through.' }
+      : { word: 'Unsure', icon: ShieldQuestion, card: 'bg-gold text-ink', label: 'text-ink/60', track: 'bg-ink/20', bar: 'bg-ink', text: 'text-ink/80',
+          why: 'The model is not sure about this one — try clearer sentences, or a fact that clearly changed.' }
+
+  const sure = result === null ? null : Math.min(99, Math.round(Math.max(result, 1 - result) * 100))
 
   return (
     <div className="card-line overflow-hidden rounded-[2rem] bg-ink/90 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)] backdrop-blur">
@@ -110,7 +124,7 @@ export default function RealModel() {
             {[
               ['1', 'Type the source', 'The true text — a fact, a document line, anything to check against.'],
               ['2', 'Type the statement', 'What an AI (or anyone) claimed. Change a number and watch.'],
-              ['3', 'Run the model', 'It compares the two and gives one honest score.'],
+              ['3', 'Run the model', 'It compares the two and gives one clear verdict.'],
             ].map(([n, t, b]) => (
               <li key={n} className="flex gap-3">
                 <span className="display text-3xl leading-none text-flame">{n}</span>
@@ -180,34 +194,29 @@ export default function RealModel() {
             </p>
           )}
 
-          {result !== null && status === 'done' && (
-            <motion.div data-testid="real-result" data-p={result}
+          {result !== null && status === 'done' && verdict && (
+            <motion.div data-testid="real-result" role="status" aria-label={`Verdict: ${verdict.word}, ${sure}% sure. ${verdict.why}`}
               initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className={`rounded-3xl p-5 sm:p-6 ${bad ? 'fire-bg' : 'bg-cream text-ink'}`}>
-              <p className={`label mb-3 ${bad ? 'text-cream/80' : 'text-ink/60'}`}>03 · My model says</p>
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <p className="display flex items-center gap-2.5 text-[1.7rem] leading-none sm:text-4xl">
-                  {bad ? <ShieldAlert className="h-8 w-8 shrink-0" aria-hidden /> : <ShieldCheck className="h-8 w-8 shrink-0" aria-hidden />}
-                  {bad ? 'Contradiction' : 'Consistent'}
+              className={`rounded-3xl p-5 sm:p-6 ${verdict.card}`}>
+              <p className={`label mb-3 ${verdict.label}`}>03 · Verdict</p>
+              <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <p className="display flex items-center gap-2.5 text-[1.7rem] leading-none sm:text-3xl">
+                  <verdict.icon className="h-7 w-7 shrink-0" aria-hidden />
+                  {verdict.word}
                 </p>
-                <p className="display text-4xl leading-none sm:text-5xl">{result.toFixed(3)}</p>
+                <p className="flex items-baseline gap-2">
+                  <span className="display text-4xl leading-none sm:text-5xl">{sure}%</span>
+                  <span className={`label ${verdict.label}`}>sure</span>
+                </p>
               </div>
-              <div className={`mt-5 h-2.5 w-full overflow-hidden rounded-full ${bad ? 'bg-black/35' : 'bg-ink/15'}`} aria-hidden>
-                <motion.div className={`h-full rounded-full ${bad ? 'bg-cream' : 'bg-wine'}`}
-                  initial={{ width: reduce ? `${result * 100}%` : '0%' }} animate={{ width: `${result * 100}%` }}
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
+              <div className={`mt-5 h-2.5 w-full overflow-hidden rounded-full ${verdict.track}`} aria-hidden>
+                <motion.div className={`h-full rounded-full ${verdict.bar}`}
+                  initial={{ width: reduce ? `${sure}%` : '0%' }}
+                  animate={{ width: `${sure}%` }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }} />
               </div>
-              <div className={`label mt-2 flex justify-between ${bad ? 'text-cream/70' : 'text-ink/50'}`}>
-                <span>0 · Agrees</span><span>0.5 · Unsure</span><span>1 · Contradiction</span>
-              </div>
-              <p className={`mt-4 text-sm leading-relaxed font-semibold ${bad ? 'text-cream/90' : 'text-ink/75'}`}>
-                {unsure
-                  ? 'Near the middle — the model is genuinely unsure about this pair. That honesty is the point of showing the score.'
-                  : bad
-                    ? 'The statement fights its source. In a real system, this is where the guardrail stops the answer instead of publishing it.'
-                    : 'The statement agrees with its source. This one can go through.'}
-              </p>
+              <p className={`mt-4 text-sm leading-relaxed font-medium ${verdict.text}`}>{verdict.why}</p>
             </motion.div>
           )}
         </div>
