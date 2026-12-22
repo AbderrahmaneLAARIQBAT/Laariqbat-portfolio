@@ -673,6 +673,24 @@ function Work() {
             </p>
           </div>
         </Reveal>
+
+        <Reveal>
+          <div className="mt-4 flex flex-col gap-5 rounded-[2rem] border-2 border-dashed border-flame/50 bg-flame/6 p-6 sm:flex-row sm:items-center sm:p-8">
+            <span className="label inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-flame px-4 py-2.5 text-[#1a0900] sm:self-center">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute h-full w-full animate-ping rounded-full bg-[#1a0900] opacity-60" />
+                <span className="h-2 w-2 rounded-full bg-[#1a0900]" />
+              </span>
+              Currently building
+            </span>
+            <p className="leading-relaxed font-medium text-fog">
+              <strong className="display mr-2 text-2xl tracking-wide text-cream">Fantasy GPT</strong>
+              Developing a GPT architecture to generate fantasy writing — a decoder-only
+              Transformer built from scratch in PyTorch, trained and evaluated for
+              rich, epic fantasy-style generation.
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   )
