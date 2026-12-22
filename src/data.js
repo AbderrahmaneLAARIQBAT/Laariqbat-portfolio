@@ -65,6 +65,16 @@ export const projects = [
     flow: ['Maths', 'Code', 'Test', 'Learn'],
     link: 'https://github.com/AbderrahmaneLAARIQBAT/Deepkit-ml',
   },
+  {
+    n: '07', year: '2026',
+    title: 'Bank Fraud Detection',
+    sub: 'Real-time fraud detection, distributed',
+    does: ['Real-time detection', 'Streaming pipeline', 'Medallion storage'],
+    body: 'Distributed real-time bank-fraud detection over PaySim transactions.',
+    tech: ['Kafka', 'Spark MLlib', 'MinIO', 'Apache Hudi', 'Airflow', 'Grafana', 'PaySim', 'Docker'],
+    flow: ['PaySim', 'Kafka', 'Spark', 'Grafana'],
+    link: 'https://github.com/ChouaibMediana/BigData_ADIA01_Poject-',
+  },
 ]
 
 export const skills = [

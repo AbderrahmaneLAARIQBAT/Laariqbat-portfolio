@@ -563,7 +563,7 @@ function Flagship() {
   )
 }
 
-const PROJECT_ICONS = { 'Intern AI Platform': Bot, 'Real-Time Bus Tracker': Bus, 'Plant Disease Detection': Leaf, AgriSmart: Sprout, 'DeepKit-ml': Braces }
+const PROJECT_ICONS = { 'Intern AI Platform': Bot, 'Real-Time Bus Tracker': Bus, 'Plant Disease Detection': Leaf, AgriSmart: Sprout, 'DeepKit-ml': Braces, 'Bank Fraud Detection': ShieldCheck }
 
 function FlowChips({ steps }) {
   return (
@@ -655,24 +655,6 @@ function Work() {
             )
           })}
         </div>
-
-        <Reveal>
-          <div className="mt-4 flex flex-col gap-5 rounded-[2rem] border-2 border-dashed border-flame/50 bg-flame/6 p-6 sm:flex-row sm:items-center sm:p-8">
-            <span className="label inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-flame px-4 py-2.5 text-[#1a0900] sm:self-center">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute h-full w-full animate-ping rounded-full bg-[#1a0900] opacity-60" />
-                <span className="h-2 w-2 rounded-full bg-[#1a0900]" />
-              </span>
-              Completed
-            </span>
-            <p className="leading-relaxed font-medium text-fog">
-              <strong className="display mr-2 text-2xl tracking-wide text-cream">Bank Fraud Detection</strong>
-              A finished team project on distributed, real-time bank-fraud detection over PaySim —
-              Kafka, MinIO/Hudi medallion storage, Spark MLlib. My part: Airflow orchestration
-              and the dashboard. <span className="font-bold text-ember">Completed — orchestration and dashboard were my piece.</span>
-            </p>
-          </div>
-        </Reveal>
 
         <Reveal>
           <div className="mt-4 flex flex-col gap-5 rounded-[2rem] border-2 border-dashed border-flame/50 bg-flame/6 p-6 sm:flex-row sm:items-center sm:p-8">
