@@ -53,7 +53,7 @@ export const projects = [
     body: 'An end-to-end XGBoost pipeline: feature engineering, cross-validation, model serialization, and production-ready FastAPI REST endpoints over a relational SQL database.',
     tech: ['XGBoost', 'scikit-learn', 'FastAPI', 'SQL'],
     flow: ['Data', 'Features', 'XGBoost', 'API'],
-    link: null,
+    link: 'https://github.com/nassimatk/agriSmart_Project',
   },
   {
     n: '06', year: '',
