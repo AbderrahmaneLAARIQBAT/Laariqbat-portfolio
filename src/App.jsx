@@ -663,13 +663,13 @@ function Work() {
                 <span className="absolute h-full w-full animate-ping rounded-full bg-[#1a0900] opacity-60" />
                 <span className="h-2 w-2 rounded-full bg-[#1a0900]" />
               </span>
-              Currently building
+              Completed
             </span>
             <p className="leading-relaxed font-medium text-fog">
-              <strong className="display mr-2 text-2xl tracking-wide text-cream">ADIA-01</strong>
-              A team project on distributed, real-time bank-fraud detection over PaySim —
+              <strong className="display mr-2 text-2xl tracking-wide text-cream">Bank Fraud Detection</strong>
+              A finished team project on distributed, real-time bank-fraud detection over PaySim —
               Kafka, MinIO/Hudi medallion storage, Spark MLlib. My part: Airflow orchestration
-              and the dashboard. <span className="font-bold text-ember">In progress — orchestration and dashboard are my piece to build.</span>
+              and the dashboard. <span className="font-bold text-ember">Completed — orchestration and dashboard were my piece.</span>
             </p>
           </div>
         </Reveal>
